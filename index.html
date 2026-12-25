@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06132f">
+<title>Descubriendo el camino hacia La Estrella</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff7e4;background:#050e24;font:17px/1.45 system-ui,sans-serif;text-align:center;--gold:#ffda88}
+body:before,#sky{content:"";position:fixed;inset:0;width:100%;height:100%;z-index:-2;background:radial-gradient(ellipse at 50% 38%,#16376a,#081938 54%,#040d22)}
+#sky{background:none;z-index:-1}
+main{width:min(100%,510px);margin:auto;padding:18px 20px 32px}
+h1,h2,p{margin:0}
+h1,h2,.quote{font-family:Georgia,serif;font-weight:400;line-height:1.16}
+h1{font-size:clamp(25px,6.8vw,36px);text-shadow:0 2px 12px #061435}
+h1 em{display:block;color:var(--gold);font-size:2.04em;line-height:1.12;letter-spacing:-.05em;padding-right:.06em}
+h2{font-size:29px}
+small,.muted{font-size:15px;color:#c0cfe6}
+button,input,a.btn{font:inherit;border:1px solid #adcfff52;border-radius:14px;background:#112649;color:inherit;padding:14px;width:100%;min-height:52px}
+input{background:#071730cc;font-size:18px}
+input::placeholder{color:#a2b2ca}
+button,a.btn{cursor:pointer;font-weight:650;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;transition:filter .2s}
+button:active{filter:brightness(.84)}
+button:disabled{opacity:.55;cursor:default}
+.primary{background:linear-gradient(110deg,#ffe6a6,#f5c363);color:#211d24;border-color:#ffe9ae;box-shadow:0 5px 25px #f1b5411a}
+.link{background:none;border:none;color:var(--gold);min-height:40px;width:auto;padding:6px;font-size:15px;margin:auto}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:650;letter-spacing:.22em;text-transform:uppercase}
+.top,.row,.meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top{justify-content:center;margin-top:6px}
+.top:before,.top:after{content:"";width:47px;height:1px;background:linear-gradient(90deg,transparent,#ffd57b)}
+.top:after{transform:rotate(180deg)}
+.hero{width:100%;height:clamp(96px,17svh,168px);display:block;overflow:visible}
+.scene{width:100vw;max-width:1020px;position:relative;left:50%;transform:translateX(-50%);height:clamp(136px,23svh,245px);display:block;mask-image:linear-gradient(90deg,transparent,black 24%,black 76%,transparent)}
+.home{overflow:hidden;background:linear-gradient(transparent 35%,#050e24 65%);min-height:100svh}
+@media(max-width:650px){.scene{mask-image:none}}
+.stack{display:grid;gap:13px}
+form{text-align:left}
+label{font-size:16px;font-weight:600}
+label input{margin-top:7px}
+.meta{justify-content:center;gap:17px;color:#cfdbef;font-size:15px;margin:2px 0 22px}
+.meta span{display:flex;align-items:center;gap:6px}
+.meta b{color:var(--gold)}
+.panel,dialog{background:#0c2040ed;border:1px solid #94b8ec40;border-radius:22px;padding:20px;color:inherit;overflow-wrap:anywhere}
+dialog{max-width:min(94%,460px);color:#fff7e4;text-align:left}
+dialog::backdrop{background:#01091ace}
+.row>*{flex:1}
+.row .link{flex:none;margin:0}
+.line{border-bottom:1px solid #ffffff1c;padding:9px 0;text-align:left;overflow-wrap:anywhere}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffb55d;margin-right:6px}
+.ok{background:#77ebbe;box-shadow:0 0 10px #69ffc680}
+.gold,.quote{color:var(--gold)}
+.quote{font-size:23px;line-height:1.35}
+.board{width:100%;max-height:46svh;display:block;margin:auto;overflow:visible}
+.glow{animation:shine 3.7s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
+@keyframes shine{to{opacity:.68;transform:scale(.94)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#status{font-size:14px;text-align:left}
+#notice{color:#ffdb93}
+#notice:empty{display:none}
+#roomHead{margin-bottom:12px}
+.lights{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.light{overflow-wrap:anywhere;background:radial-gradient(ellipse at top,#ffce6726,transparent 75%);padding:12px 4px}
+.light b{display:block;color:var(--gold);text-shadow:0 0 14px #ffc04f}
+[hidden]{display:none!important}
+</style>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="halo"><stop stop-color="#fff8be"/><stop offset=".12" stop-color="#ffcc58" stop-opacity=".67"/><stop offset=".43" stop-color="#fba83c" stop-opacity=".18"/><stop offset="1" stop-color="#ffbb47" stop-opacity="0"/></radialGradient>
+<linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#385da5" stop-opacity="0"/><stop offset=".48" stop-color="#6675af"/><stop offset=".72" stop-color="#ffba70"/><stop offset="1" stop-color="#e98e49"/></linearGradient>
+<g id="star"><circle r="94" fill="url(#halo)"/><g fill="#ffd371"><path d="M0-70 5-7 49 0 5 6 0 88-5 6-49 0-5-7Z"/><path d="M-31-32 0-7 31-32 7 0 31 32 0 7-31 32-7 0Z"/></g><path fill="#fffde7" d="M0-50Q2-2 36 0Q2 2 0 64Q-2 2-36 0Q-2-2 0-50"/></g>
+<g id="camel" fill="currentColor"><path d="M-29-17Q-24-23-18-22Q-11-37-3-24Q3-20 8-20C16-16 12-35 21-37L25-41 25-37Q37-35 32-31L24-31Q20-29 20-15Q18-6 9-8L12 12H8L3-9Q-6-6-16-10L-25 11H-29L-23-6-25-15-32-7Z"/><path d="M-9-26L-7-41Q-2-47 1-40L4-28 11-20-2-20-2-11-6-11Z"/><circle cx="-3" cy="-46" r="5"/></g>
+</defs></svg>
+<svg id="sky" aria-hidden="true"></svg>
+<div id="wrap"><main>
+<section id="roomHead" hidden><div class="row"><span id="status"></span><button class="link" id="retry">Reconectar</button></div><div class="row"><small id="identity"></small><button class="link" id="help">Cómo jugar</button></div></section>
+<div id="notice" role="status"></div><section id="screen"></section>
+<footer hidden id="foot" class="row"><button class="link" id="leave">Inicio</button><button class="link" id="reset">Reiniciar</button></footer>
+</main></div>
+<dialog id="guide"><div class="stack"><h2>Cómo jugar</h2><p>Reúnanse y abran el enlace en cada celular, siempre en el mismo navegador. Mantengan abierta la pantalla del anfitrión.</p><p>Por turnos, lancen el dado de 1 a 3. La caravana es de todos. Lean juntos los versículos y dediquen alrededor de un minuto a cada carta. Pulsen «Listo» para seguir.</p><p>Al llegar a La Estrella, cada uno escribirá un compromiso para compartir. Terminen orando juntos.</p><button class="primary" onclick="guide.close()">Entendido</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id), view=$('screen'), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+let seed=234
+function rand(){return (seed=seed*16807%2147483647)/2147483647}
+$('sky').innerHTML=repeat(290,i=>`<g transform="translate(0 0)" opacity="${.24+rand()*.75}"><svg x="${rand()*100}%" y="${rand()*100}%" overflow="visible"><circle r="${.35+rand()}" fill="#fff7d4"/>${i%15?'':'<path d="M0-6 1-1 4 0 1 1 0 6-1 1-4 0-1-1Z" fill="#ffe4a5"/>'}</svg></g>`)
+const hero='<svg class="hero" viewBox="-95 -87 190 190"><g class="glow"><use href="#star"/></g></svg>'
+const landscape=`<svg class="scene" viewBox="0 0 600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<rect width="600" height="210" fill="url(#dusk)"/>
+<path fill="#405383" d="M0 55 90 111 145 87 245 135 380 95 414 102 526 49 600 78V220H0Z"/>
+<path fill="#253969" d="M0 82 92 123 155 109 285 156 449 112 548 88 600 99V220H0Z"/>
+${repeat(3,j=>repeat(23,i=>{let x=284+i*14+rand()*9,y=126+Math.abs(x-425)*.32+18*j-rand()*22;return `<g transform="translate(${x} ${y})" fill="${['#374472','#1f305a','#112344'][j]}"><rect width="22" height="85"/>${i%4?'':'<circle cx="11" r="10"/>'}<rect y="6" x="4" width="3" height="6" fill="#ffdb8a"/><rect y="6" x="14" width="3" height="4" fill="#ecac60"/></g>`}))}
+<path fill="#0b1b39" d="M0 105 Q150 135 280 182 T600 139V220H0Z"/>
+<g fill="#07142e" transform="translate(104 153) rotate(-9)"><path d="M-7 0 Q6-44 0-82 Q13-49 4 1Z"/>${repeat(9,i=>`<path transform="translate(0 -80) rotate(${i*38-166})" d="M0 0Q27-26 48 5Q30-6 24 0L21-5 20 0Z"/>`)}</g>
+<path fill="#050e24" d="M0 138 Q95 123 217 164 T420 193 Q512 167 600 166 V220H0Z"/>
+<g color="#050e24">${repeat(3,i=>`<use href="#camel" transform="translate(${162+i*60} ${142+i*17}) rotate(13) scale(${.89-i*.07})"/>`)}</g>
+<path stroke="#050e24" fill="none" d="M193 121Q200 150 204 146M248 139Q254 167 266 164"/>
+</svg>`
+const icon=d=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`
+const people=icon('<circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a7 6 0 0 1 14 0v2M16 4a3.5 3.5 0 0 1 0 7m2 2q4 1 4 7"/>'),time=icon('<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>')
+
+const cards=[
+'Cuenta un momento del año en que Jesús fue luz en tu oscuridad.',
+'¿Qué significa para ti, en la práctica, que Jesús haya nacido?',
+'Los sabios ofrecieron regalos. ¿Qué le entregarás a Jesús en 2027?',
+'No hubo lugar en el mesón. ¿Qué le quita espacio a Él en tu vida y qué harás?',
+'Jesús se hizo cercano. ¿A quién te vas a acercar esta semana y cómo?',
+'Dile a cada persona una cualidad de Cristo que ves en ella.',
+'Representa con mímica una escena de la Navidad y que adivinen.',
+'Canten juntos el coro de un villancico.',
+'Inventa en 30 segundos un titular de noticiero sobre el nacimiento de Jesús.',
+'Pide perdón o agradece algo a alguien de la mesa.',
+'Los pastores contaron lo que vieron. Cuenta algo que Dios ha hecho por ti.',
+'Haz una oración corta por la persona a tu izquierda.',
+'¿Qué palabra de Jesús te gustaría recordar al despertar mañana?',
+'¿A quién podríamos invitar a nuestra mesa este mes?',
+'Imagina que estás junto al pesebre. ¿Qué le dirías a María?',
+'¿Qué tradición familiar te ayuda a recordar a Jesús?',
+'Piensa en alguien que está lejos. ¿Qué mensaje de esperanza le enviarías?',
+'¿Qué aprendemos de la sencillez del pesebre?',
+'Completa la frase «Esta Navidad le pido a Jesús que nuestra familia…».']
+const verses={1:['Números 24:17','Saldrá ESTRELLA de Jacob, y levantaráse cetro de Israel'],7:['Mateo 2:10','Y vista la estrella, se regocijaron con muy grande gozo.'],13:['Juan 8:12','Yo soy la luz del mundo'],19:['Apocalipsis 22:16','la estrella resplandeciente, y de la mañana']}
+const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('')
+const url=new URL(location.href),code=url.searchParams.get('sala')||'',key='estrella-v1-'+code
+let saved,host=false,me,state,online=[],peer,link,links=new Map(),live=false,stopped=false,pending,timer,attempt=0,last=0,loading=false
+try{saved=JSON.parse(localStorage.getItem(key))}catch{}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify({host,me,state,pending}));localStorage.setItem('estrella-last',code)}
+ catch{$('notice').textContent='No se pudo guardar. Mantén esta pestaña abierta.'}
+}
+function fresh(players){return {players,rev:token(),phase:'lobby',pos:0,turn:0,used:[],promises:{}}}
+function home(){
+ let prev
+ try{prev=localStorage.getItem('estrella-last')}catch{}
+ view.innerHTML=`<div class="top eyebrow">Nochebuena</div>${hero}<h1>Descubriendo el camino<br>hacia <em>La Estrella</em></h1>${landscape}
+ <div class="meta"><span>${people} 2 a 4 jugadores</span><b>✦</b><span>${time} 20 min</span></div>
+ <form class="stack" id="entry"><label>Tu nombre<input id="name" maxlength="24" required placeholder="Escribe tu nombre" autocomplete="given-name"></label>
+ <button class="primary">${code?'Unirme a la sala':'Crear sala'} ${icon('<path d="M3 12h17m-7-7 7 7-7 7"/>')}</button></form>
+ ${code?'<p class="gold">Sala '+esc(code)+'</p>':prev?'<a class="link" href="?sala='+encodeURIComponent(prev)+'">Volver a mi sala</a>':''}
+ <button class="link" onclick="guide.showModal()">Cómo jugar</button>`
+ $('wrap').className='home'
+ $('entry').onsubmit=e=>{
+ e.preventDefault()
+ let name=$('name').value.trim()
+ if(!name)return $('name').focus()
+ host=!code; me={name,id:token()};state=host?fresh([me]):null
+ if(host){
+ let room=token().slice(0,10)
+ try{localStorage.setItem('estrella-v1-'+room,JSON.stringify({host,me,state}))}catch{return $('notice').textContent='Activa el almacenamiento del navegador para crear una sala.'}
+ location.search='?sala='+room
+ }else init()
+ }
+}
+function init(){
+ $('wrap').className='';$('roomHead').hidden=$('foot').hidden=false
+ $('identity').textContent=me.name+(host?' · Anfitrión':'')
+ $('reset').hidden=!host
+ $('help').onclick=()=>guide.showModal()
+ $('leave').onclick=()=>{if(!host||confirm('¿Volver al inicio? Los demás esperarán hasta que regreses.'))location.href=url.pathname}
+ $('reset').onclick=()=>{if(confirm('¿Reiniciar la partida y borrar los compromisos? Volverán a la sala.')){state=fresh(state.players.filter(p=>present().includes(p.id)));publish()}}
+ $('retry').onclick=()=>{stopped=false;attempt=0;connect()}
+ save();render();connect()
+}
+function present(){return [me.id,...links.keys()]}
+function send(c,data){try{if(c?.open)c.send(data)}catch{}}
+function publish(){
+ online=present();save();render()
+ for(let c of links.values())send(c,{state,online})
+}
+function action(id,m){
+ let s=state
+ if((m.rev!==s.rev&&!(m.type==='commit'&&m.game===s.game))||!s.players.some(p=>p.id===id))return
+ if(s.phase==='end'){
+ if(m.type!=='commit'||s.promises[id]||typeof m.value!=='string'||!m.value.trim())return
+ s.promises[id]=m.value.trim().slice(0,180)
+ }else{
+ if(s.players[s.turn].id!==id)return
+ if(s.phase==='roll'&&m.type==='roll'){
+ s.die=1+Math.floor(Math.random()*3);s.from=s.pos;s.pos=Math.min(20,s.pos+s.die)
+ s.phase=s.pos===20?'end':'card'
+ if(s.phase==='card'){
+ let pool=cards.map((_,i)=>i).filter(i=>i<(s.used.length<12?12:19)&&!s.used.includes(i))
+ s.used.push(pool[Math.floor(Math.random()*pool.length)])
+ }
+ }else if(s.phase==='card'&&m.type==='next'){
+ s.turn=(s.turn+1)%s.players.length;s.phase='roll'
+ }else return
+ }
+ s.rev=token();publish()
+}
+function play(type,value){
+ let msg={type,value,rev:state.rev,game:state.game}
+ if(host)action(me.id,msg)
+ else{pending=msg;save();send(link,msg);render()}
+}
+function status(msg){
+ $('status').innerHTML='<i class="dot '+(live?'ok':'')+'"></i>'+esc(msg||(live?'Conectado':'Reconectando…'))
+}
+function retry(msg){
+ live=false;status(msg);clearTimeout(timer)
+ if(!stopped)timer=setTimeout(connect,Math.min(8000,1000*2**Math.min(3,attempt++)))
+}
+function accept(c,p){
+ let id
+ function drop(){
+ if(id&&links.get(id)===c){links.delete(id);publish()}
+ }
+ c.on('close',drop);c.on('error',drop)
+ c.on('data',m=>{
+ if(peer!==p||!m)return
+ c.seen=Date.now()
+ if(!id){
+ if(m.type!=='join'||!/^([a-f0-9]{24})$/.test(m.id)||m.id===me.id||typeof m.name!=='string'||!m.name.trim())return
+ let s=state
+ if(!s.players.some(x=>x.id===m.id)){
+ if(s.phase!=='lobby'||s.players.length>=4)return send(c,{deny:s.phase==='lobby'?'Sala completa':'Partida iniciada. Usa el navegador con el que entraste.'})
+ s.players.push({id:m.id,name:m.name.trim().slice(0,24)});s.rev=token()
+ }
+ id=m.id;let old=links.get(id);links.set(id,c);old?.close();publish()
+ }else if(links.get(id)===c){
+ if(m.type!=='ping')action(id,m)
+ send(c,{state,online})
+ }
+ })
+}
+function join(p){
+ let c=link=p.connect('estrella-nav-'+code,{reliable:true})
+ c.resend=true;c.on('open',()=>send(c,{type:'join',...me}))
+ c.on('data',m=>{
+ if(peer!==p||c!==link||!m)return
+ if(m.deny){stopped=true;retry('Sin acceso');$('notice').textContent=m.deny;return}
+ if(!m.state)return
+ clearTimeout(timer);last=Date.now();attempt=0;live=true;status();$('notice').textContent=''
+ let change=!state||m.state.rev!==state?.rev||String(online)!==String(m.online)
+ state=m.state;online=m.online
+ if(pending&&pending.rev!==state.rev&&!(pending.type==='commit'&&pending.game===state.game&&!state.promises[me.id]))pending=null
+ if(pending&&c.resend){c.resend=false;send(c,pending)}
+ if(change){save();render()}
+ })
+ function lost(){if(peer===p&&link===c&&!stopped){link=null;retry()}}
+ c.on('close',lost);c.on('error',lost)
+}
+function connect(){
+ clearTimeout(timer);live=false;status(attempt?'Reconectando…':'Conectando…')
+ let old=peer;peer=null;link=null;links.clear();old?.destroy()
+ if(host)publish()
+ if(!window.Peer){
+ if(loading)return
+ loading=true;let script=document.createElement('script')
+ script.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'
+ script.onload=()=>{loading=false;connect()};script.onerror=()=>{loading=false;retry('Revisa tu conexión')}
+ document.head.append(script);return
+ }
+ let p=peer=new Peer(host?'estrella-nav-'+code:'estrella-inv-'+token(),{secure:true,debug:0})
+ timer=setTimeout(()=>retry('Reintentando…'),16000)
+ p.on('open',()=>{
+ if(peer!==p)return
+ if(host){clearTimeout(timer);attempt=0;live=true;status();publish()}
+ else join(p)
+ })
+ p.on('connection',c=>{if(peer===p&&host)accept(c,p);else c.close()})
+ p.on('error',e=>{
+ if(peer!==p||stopped)return
+ if(host&&['webrtc','peer-unavailable','network'].includes(e.type)&&!p.disconnected&&!p.destroyed)return
+ retry(e.type==='peer-unavailable'?'Esperando al anfitrión':e.type==='unavailable-id'?'Recuperando sala…':'Reintentando…')
+ })
+ p.on('disconnected',()=>{if(peer===p&&!stopped)retry()})
+}
+function check(){
+ if(!me||stopped)return
+ if(host){
+ for(let [id,c] of links)if(Date.now()-c.seen>22000){links.delete(id);c.close();publish()}
+ }else if(live){
+ if(Date.now()-last>17000)connect()
+ else send(link,pending||{type:'ping'})
+ }
+}
+setInterval(check,4000)
+function wake(){if(me&&!stopped){if(!live||peer?.disconnected)connect();else check()}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()})
+window.addEventListener('online',wake)
+window.addEventListener('pagehide',()=>{let p=peer;peer=null;live=false;clearTimeout(timer);p?.destroy()})
+window.addEventListener('pageshow',e=>{if(e.persisted)wake()})
+
+const path=[[44,336],[108,336],[172,336],[236,336],[300,336],[357,307],[370,246],[370,182],[362,119],[324,67],[266,40],[202,34],[139,44],[85,78],[51,132],[44,195],[67,254],[124,280],[181,254],[148,199],[224,167]]
+function board(s){
+ let [x,y]=path[s.pos]
+ return `<svg class="board" viewBox="0 0 410 370" role="img" aria-label="Caravana en la casilla ${s.pos} de 20">
+ <g transform="translate(224 167) scale(${.86+s.pos*.018})"><g opacity="${.5+s.pos*.025}"><use href="#star"/></g></g>
+ <polyline points="${path.join(' ')}" stroke="#94accb" stroke-width="3" stroke-dasharray="3 6" fill="none"/>
+ <polyline points="${path.slice(0,s.pos+1).join(' ')}" stroke="#ffcf72" stroke-width="3" fill="none"/>
+ ${repeat(20,i=>{let [a,b]=path[i],gold=i<=s.pos||verses[i];return `<g transform="translate(${a} ${b})"><circle r="23" fill="${i===s.pos?'#ffda88':i<s.pos?'#62492e':'#10294f'}" stroke="${gold?'#ffdc8c':'#5576a2'}" stroke-width="2"/>${i===s.pos?'':`<text y="7" fill="${gold?'#ffdf92':'white'}" font-size="20" text-anchor="middle">${i||'✦'}</text>`}${verses[i]?'<text y="-15" fill="#ffdd91" text-anchor="middle">✦</text>':''}</g>`})}
+ <use href="#camel" transform="translate(${x} ${y+9}) scale(.56)" color="#251d29"/></svg>`
+}
+function scripture(s){
+ let n=Object.keys(verses).find(k=>k>s.from&&k<=s.pos)
+ return n?`<div class="stack"><div class="quote">«${verses[n][1]}»</div><small>${verses[n][0]} · RVR 1909</small></div>`:''
+}
+function render(){
+ if(view.dataset.phase!==state?.phase){window.scrollTo(0,0);view.dataset.phase=state?.phase}
+ let s=state, draft=$('promise')?.value||'',focus=document.activeElement===$('promise')
+ if(!s){view.innerHTML=hero+'<h2>Buscando la sala…</h2><p>El anfitrión debe mantener el juego abierto.</p>';return}
+ let player=s.players[s.turn],mine=me.id===player.id,name=esc(player.name)
+ if(s.phase==='lobby'){
+ let ready=s.players.length>=2&&s.players.every(p=>online.includes(p.id))
+ view.innerHTML=`<div class="stack">${hero}<h2>Sala <span class="gold">${code}</span></h2>
+ <div class="panel"><div class="eyebrow">La caravana · ${s.players.length}/4</div>
+ ${s.players.map(p=>`<div class="line"><i class="dot ${online.includes(p.id)?'ok':''}"></i>${esc(p.name)} ${me.id===p.id?'(tú)':''} ${p===s.players[0]?'✦':''}${!online.includes(p.id)&&host?`<button class="link" data-remove="${p.id}">Quitar de la sala</button>`:''}</div>`).join('')}</div>
+ <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('¡Ven a jugar Descubriendo el camino hacia La Estrella! '+url.href)}">Compartir por WhatsApp</a>
+ <button class="link" id="copy">Copiar enlace</button>
+ ${host?`<button class="primary" id="start" ${ready?'':'disabled'}>Empezar partida</button><small>${ready?'Empieza cuando estén todos.':'Se necesitan de 2 a 4 jugadores conectados.'} Mantén esta pantalla activa.</small>`:'<p>Esperando a que el anfitrión empiece…</p>'}</div>`
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(url.href);$('copy').textContent='Enlace copiado'}catch{prompt('Copia este enlace',url.href)}}
+ if(host){
+ $('start').onclick=()=>{if(ready){s.phase='roll';s.game=token();s.rev=token();publish()}}
+ view.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{s.players=s.players.filter(p=>p.id!==b.dataset.remove);s.rev=token();publish()})
+ }
+ return
+ }
+ if(s.phase==='end'){
+ let done=s.players.every(p=>s.promises[p.id])
+ let light=p=>`<div class="light"><b>${s.promises[p.id]?'✦':'·'} ${esc(p.name)}</b>${esc(s.promises[p.id]||'Escribiendo…')}</div>`
+ view.innerHTML=`<div class="stack"><div class="eyebrow">20 / 20 · Dado ${s.die} · Llegamos juntos</div><h2>La Estrella · Jesús</h2>${scripture(s)}
+ <div><div class="lights">${s.players.slice(0,2).map(light).join('')}</div>${hero}<div class="lights">${s.players.slice(2).map(light).join('')}</div></div>
+ ${s.promises[me.id]?'':`<form id="commit" class="stack"><label>Mi compromiso con Jesús<input id="promise" maxlength="180" required placeholder="Me comprometo a…" value="${esc(draft)}"></label><button class="primary" ${pending?'disabled':''}>${pending?'Enviando…':'Encender mi luz'}</button></form>`}
+ <div class="panel stack"><p class="quote">«Que os ha nacido hoy, en la ciudad de David, un Salvador, que es CRISTO el Señor»</p><small>Lucas 2:11 · RVR 1909</small>
+ <h2>${done?'¡Oremos juntos!':'Compartamos nuestros compromisos'}</h2><p>${done?'Demos gracias por el nacimiento de Jesús y pidámosle que nos ayude a cumplir lo que hoy le prometimos.':'Cuando todas las luces estén encendidas, oremos juntos.'}</p></div></div>`
+ if($('commit')){$('commit').onsubmit=e=>{e.preventDefault();let val=$('promise').value.trim();if(val)play('commit',val)};if(focus&&!pending)$('promise').focus()}
+ return
+ }
+ let card=s.phase==='card'
+ view.innerHTML=`<div class="stack"><div class="eyebrow">La caravana · ${s.pos} / 20</div>
+ <h2 style="overflow-wrap:anywhere">${mine?'Tu turno, ':'Turno de '}${name}</h2>
+ ${card?`<div class="gold">Dado · ${s.die} &nbsp; ✦ &nbsp; Casilla ${s.pos}</div>${scripture(s)}
+ <div class="panel stack"><div class="eyebrow">Carta para ${name}</div><p style="font-size:21px">${cards[s.used.at(-1)]}</p></div>`:board(s)}
+ ${mine?`<button id="move" class="primary" ${pending?'disabled':''}>${pending?'Enviando…':card?'Listo':''+icon('<rect x="2" y="2" width="20" height="20" rx="4"/><path stroke-width="3.6" d="M7 7h.1M12 12h.1M17 17h.1"/>')+' Lanzar dado'}</button>`:`<p class="muted">${online.includes(player.id)?card?'Escuchemos a ':'Esperando el lanzamiento de ':'Esperando que se reconecte '}${name}…</p>`}
+ ${card?board(s):'<small>Avancen juntos de 1 a 3 casillas.</small>'}</div>`
+ if(mine)$('move').onclick=()=>play(card?'next':'roll')
+}
+if(!code)home()
+else if(!/^[a-f0-9]{10}$/.test(code))view.innerHTML='<p>Enlace incorrecto. Pide el enlace de la sala.</p><a class="link" href="?">Inicio</a>'
+else if(saved?.me){({host,me,state,pending}=saved);init()}
+else home()
+</script>
+</html>
+
+
