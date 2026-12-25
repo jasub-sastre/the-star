@@ -71,6 +71,19 @@ textarea{display:block;width:100%;border-radius:12px;border:1px solid #94b8ec66;
 .home .hero{height:clamp(76px,12svh,118px)}
 .home .meta{margin-bottom:13px}
 .song{white-space:pre-line}
+
+.model{width:100%;min-width:0}
+#world{width:110%;margin:-5% -5% -2%;display:block;touch-action:pan-y;cursor:grab}
+#world:active{cursor:grabbing}
+.party,.spin{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.party span{color:var(--t);font-size:16px;max-width:48%;overflow-wrap:anywhere}
+.party i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--t)}
+.party .lit{font-weight:750;text-decoration:underline;text-underline-offset:5px}
+.spin{margin-top:6px}
+.spin button{width:auto;padding:3px 12px;min-height:41px;border:0;background:none;font-size:25px;line-height:1.2;color:var(--gold)}
+.spin #center{font-size:15px;color:#cfddf7}
+small a{color:#ffdc8c;text-underline-offset:4px}
+@media(min-width:500px){#world{width:100%;margin:0}}
 </style>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -85,7 +98,7 @@ textarea{display:block;width:100%;border-radius:12px;border:1px solid #94b8ec66;
 <div id="notice" role="status"></div><section id="screen"></section>
 <footer hidden id="foot" class="row"><button class="link" id="leave">Inicio</button><button class="link" id="reset">Reiniciar</button></footer>
 </main></div>
-<dialog id="guide"><div class="stack"><h2>Cómo jugar</h2><p>Reúnanse y abran el enlace en cada celular, siempre en el mismo navegador. Mantengan abierta la pantalla del anfitrión.</p><p>Por turnos, lancen el dado de 1 a 3. La caravana es de todos. Quien lanza lee las escenas en voz alta y pulsa «Siguiente escena» para todos. Lean los versículos y dediquen un minuto a cada reto. Al llegar a los ángeles, tendrán dos minutos para inventar un coro. Pulsen «Listo» para seguir.</p><p>Al llegar a La Estrella, cada uno escribirá un compromiso para compartir. Terminen orando juntos.</p><button class="primary" onclick="guide.close()">Entendido</button></div></dialog>
+<dialog id="guide"><div class="stack"><h2>Cómo jugar</h2><p>Reúnanse y abran el enlace en cada celular, siempre en el mismo navegador. Mantengan abierta la pantalla del anfitrión.</p><p>Por turnos, lancen el dado de 1 a 3. La caravana es de todos. Desliza un dedo sobre la maqueta para girarla. La flecha dorada indica quién juega. Quien lanza lee las escenas en voz alta y pulsa «Siguiente escena» para todos. Lean los versículos y dediquen un minuto a cada reto. Al llegar a los ángeles, tendrán dos minutos para inventar un coro. Pulsen «Listo» para seguir.</p><p>Al llegar a La Estrella, cada uno escribirá un compromiso para compartir. Terminen orando juntos.</p><small>Pasajes y fragmentos de la Santa Biblia, Nueva Traducción Viviente (NTV), © 2010 Tyndale House Foundation. Toca cada referencia para leer el versículo completo.</small><button class="primary" onclick="guide.close()">Entendido</button></div></dialog>
 <script>
 const $=id=>document.getElementById(id), view=$('screen'), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
@@ -186,7 +199,7 @@ function challenge(s,mine,draft){
  return `<div class="panel stack"><div class="eyebrow">${title==='Para compartir'?'En familia':'Mini reto'} · 1 min</div><h2>${title}</h2><p>${body}</p></div>`
 }
 
-const verses={1:['Números 24:17','Saldrá ESTRELLA de Jacob, y levantaráse cetro de Israel'],7:['Mateo 2:10','Y vista la estrella, se regocijaron con muy grande gozo.'],13:['Juan 8:12','Yo soy la luz del mundo'],19:['Apocalipsis 22:16','la estrella resplandeciente, y de la mañana']}
+const verses={1:['Números 24:17','Una estrella se levantará de Jacob; un cetro surgirá de Israel.','NUM.24.17'],7:['Mateo 2:10','Cuando vieron la estrella, ¡se llenaron de alegría!','MAT.2.10'],13:['Juan 8:12','Yo soy la luz del mundo.','JHN.8.12'],19:['Apocalipsis 22:16','Yo soy la estrella brillante de la mañana','REV.22.16']}
 const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('')
 const url=new URL(location.href),code=url.searchParams.get('sala')||'',key='estrella-v1-'+code
 let saved,host=false,me,state,online=[],peer,link,links=new Map(),live=false,stopped=false,pending,timer,attempt=0,last=0,loading=false
@@ -351,19 +364,205 @@ window.addEventListener('online',wake)
 window.addEventListener('pagehide',()=>{let p=peer;peer=null;live=false;clearTimeout(timer);p?.destroy()})
 window.addEventListener('pageshow',e=>{if(e.persisted)wake()})
 
-const path=[[44,336],[108,336],[172,336],[236,336],[300,336],[357,307],[370,246],[370,182],[362,119],[324,67],[266,40],[202,34],[139,44],[85,78],[51,132],[44,195],[67,254],[124,280],[181,254],[148,199],[224,167]]
+const robes=['#42d8ee','#ff737b','#b69aff','#8de690']
+let orbit=0
 function board(s){
- let [x,y]=path[s.pos]
- return `<svg class="board" viewBox="0 0 410 370" role="img" aria-label="Caravana en la casilla ${s.pos} de 20">
- <g transform="translate(224 167) scale(${.86+s.pos*.018})"><g opacity="${.5+s.pos*.025}"><use href="#star"/></g></g>
- <polyline points="${path.join(' ')}" stroke="#94accb" stroke-width="3" stroke-dasharray="3 6" fill="none"/>
- <polyline points="${path.slice(0,s.pos+1).join(' ')}" stroke="#ffcf72" stroke-width="3" fill="none"/>
- ${repeat(20,i=>{let [a,b]=path[i],gold=i<=s.pos||verses[i];return `<g transform="translate(${a} ${b})"><circle r="23" fill="${i===s.pos?'#ffda88':i<s.pos?'#62492e':'#10294f'}" stroke="${gold?'#ffdc8c':'#5576a2'}" stroke-width="2"/>${i===s.pos?'':`<text y="7" fill="${gold?'#ffdf92':'white'}" font-size="20" text-anchor="middle">${i||'✦'}</text>`}${verses[i]?'<text y="-15" fill="#ffdd91" text-anchor="middle">✦</text>':''}</g>`})}
- <use href="#camel" transform="translate(${x} ${y+9}) scale(.56)" color="#251d29"/></svg>`
+ const stage=s.phase==='story'?s.scene:s.pos
+ requestAnimationFrame(()=>{let c=$('world');if(c&&state===s)terrain(c,s,stage)})
+ return `<section class="model"><canvas id="world" width="1000" height="890" aria-label="Belén en 3D. Caravana en la casilla ${stage} de 20"></canvas>
+ <div class="party">${s.players.map((p,i)=>`<span style="--t:${robes[i]}" class="${i===s.turn?'lit':''}"><i></i>${esc(p.name)}</span>`).join('')}</div>
+ <div class="spin"><button type="button" aria-label="Girar a la izquierda" id="left">↶</button><button id="center" type="button">Centrar vista</button><button type="button" aria-label="Girar a la derecha" id="right">↷</button></div></section>`
 }
+function terrain(canvas,s,stage){
+ const g=canvas.getContext('2d'),pi=Math.PI,tau=2*pi,cos=Math.cos,sin=Math.sin
+ const scale=68,tilt=.72,up=Math.sqrt(1-tilt*tilt)
+ let C,S
+ function project([x,y,z]){
+ let u=x*C-z*S,d=z*C+x*S
+ return [500+scale*u,453+scale*(d*tilt-y*up),d*up+y*tilt]
+ }
+ function polygon(points,color){
+ g.beginPath();points.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.closePath()
+ g.fillStyle=color;g.fill();g.strokeStyle=color;g.lineWidth=.65;g.stroke()
+ }
+ function shade(hex,k){
+ let v=parseInt(hex.slice(1),16)
+ return 'rgb('+[v>>16,v>>8&255,v&255].map(a=>Math.min(255,Math.round(a*k))).join(',')+')'
+ }
+ function ring(x,y,z,w,d,n,offset){
+ return Array.from({length:n},(_,j)=>[x+cos(j*tau/n+offset)*w,y,z+sin(j*tau/n+offset)*d])
+ }
+ // Revolve a profile into a shaded 3D mesh. Each solid is convex.
+ function solid(x,y,z,w,d,h,color,profile,n=12,offset=0){
+ let faces=[],prev
+ for(const [level,r] of profile){
+ let row=ring(x,y+level*h,z,w*r,d*r,n,offset).map(project)
+ if(prev)for(let j=0;j<n;j++){
+ let k=(j+1)%n,a=prev[j],b=prev[k],c=row[k],e=row[j]
+ let cross=(b[0]-a[0])*(e[1]-a[1])-(b[1]-a[1])*(e[0]-a[0])
+ if(cross<=0)continue
+ let light=.78+.22*sin((j+.5)*tau/n+offset+orbit-1.2)+.22*level
+ faces.push({p:[a,b,c,e],k:light,z:a[2]+b[2]+c[2]+e[2]})
+ }
+ prev=row
+ }
+ faces.sort((a,b)=>a.z-b.z).forEach(f=>polygon(f.p,shade(color,f.k)))
+ if(profile.at(-1)[1])polygon(prev,shade(color,1.11))
+ }
+ const cyl=(x,y,z,w,h,col,n=24,d=w)=>solid(x,y,z,w,d,h,col,[[0,1],[1,1]],n)
+ const box=(x,y,z,w,d,h,col)=>solid(x,y,z,w*.707,d*.707,h,col,[[0,1],[1,1]],4,pi/4)
+ const oval=(x,y,z,w,h,d,col,n=9)=>solid(x,y-h,z,w,d,h*2,col,[[0,.12],[.21,.81],[.5,1],[.8,.8],[.96,.42],[1,.1]],n)
+ function disk(x,y,z,r,col,d=r){
+ const [a,b]=project([x,y,z]);g.beginPath();g.ellipse(a,b,r*scale,d*tilt*scale,0,0,tau);g.fillStyle=col;g.fill()
+ }
+ function beam(a,b,w,color){
+ let p=project(a),q=project(b);g.beginPath();g.moveTo(...p.slice(0,2));g.lineTo(...q.slice(0,2));g.strokeStyle=color;g.lineWidth=w*scale;g.lineCap='round';g.stroke()
+ }
+ function glow(a,b,r,alpha){
+ const light=g.createRadialGradient(a,b,0,a,b,r)
+ light.addColorStop(0,'rgba(255,250,176,'+alpha+')');light.addColorStop(.35,'rgba(255,183,47,'+alpha*.52+')');light.addColorStop(1,'#ff9b2500')
+ g.fillStyle=light;g.fillRect(a-r,b-r,r*2,r*2)
+ }
+ function star(x,y,z,r){
+ let [a,b]=project([x,y,z]);glow(a,b,r*2.25,.48+.025*stage)
+ let rays=Array.from({length:16},(_,j)=>{let l=r*(j%2?.22:j%4?.56:1);return [a+cos(pi*j/8)*l,b+sin(pi*j/8)*l*1.18]})
+ rays.forEach((p,j)=>polygon([p,rays[(j+1)%16],[a,b]],j%2?'#ffc34d':'#fff8cc'))
+ glow(a,b,r*.54,1)
+ }
+ function house(x,z,h,t){
+ disk(x,.01,z,.65,'#121b3988')
+ box(x,0,z,.87,.78,h,t?'#a9624d':'#ce885b')
+ box(x,h-.04,z,.94,.85,.12,'#ffce89')
+ if(!t)box(x-.2,h+.08,z,.24,.28,.3,'#a76a4b');if(t)oval(x,h+.08,z,.38,.38,.38,'#58a3ad')
+ for(let k of [-1,1]){
+ box(x+k*.2,h*.43,z+.397,.16,.026,.29,'#713f33')
+ box(x+k*.2,h*.45,z+.421,.105,.02,.22,'#ffdb73')
+ box(x+.45,h*.43,z+k*.16,.02,.14,.26,'#ffda70')
+ }
+ }
+ function palm(x,z,h){
+ disk(x,.01,z,.41,'#11192977')
+ for(let j=0;j<6;j++)cyl(x+j*.027,j*h/6,z,.136-.009*j,h/6+.015,j%2?'#985732':'#c78244',7)
+ x+=.16
+ for(let j=0;j<9;j++){
+ let a=j*tau/9,u=cos(a),v=sin(a),l=.7+.2*sin(j*4)
+ let start=project([x,h,z]),end=project([x+u*l,h-.24+.19*cos(3*j),z+v*l])
+ for(let sign of [-1,1])polygon([start,project([x+.37*u-.16*v*sign,h+.21,z+.37*v+.16*u*sign]),end,project([x+.47*u,h+.25,z+.47*v])],sign>0?'#5bc596':'#248576')
+ }
+ }
+ function lamb(x,z){
+ disk(x,.01,z,.39,'#1d223988')
+ for(let k of [-1,1])cyl(x+.17*k,0,z,.05,.23,'#54343a',6)
+ oval(x,.32,z,.37,.26,.24,'#fff1d1')
+ oval(x+.29,.4,z+.06,.18,.19,.15,'#604247')
+ oval(x+.3,.54,z+.06,.17,.085,.16,'#fff6db')
+ }
+ function shrine(){
+ cyl(0,0,0,1.02,.22,'#aa653e',12)
+ cyl(0,.22,0,.96,.12,'#ffce6c',12)
+ for(let k of [-1,1])box(.62*k,.33,-.23,.14,.14,.91,'#97562e')
+ for(let dz of [-.6,.52]){
+ beam([-.87,1.06,dz],[0,1.62,dz],.15,'#cf8442')
+ beam([0,1.62,dz],[.87,1.06,dz],.15,'#efa04d')
+ }
+ for(let k of [-1,1])polygon([[0,1.66,-.65],[0,1.66,.55],[.89*k,1.07,.55],[.89*k,1.07,-.65]].map(project),k===1?'#a9462c':'#ee8950')
+ box(0,.35,.44,.93,.49,.32,'#995025')
+ oval(0,.68,.44,.51,.12,.29,'#ffdf6c')
+ oval(.07,.76,.44,.31,.13,.19,'#fff5db')
+ oval(-.26,.82,.44,.15,.15,.15,'#ffb381')
+ star(0,2.65,0,62+stage*1.75)
+ }
+
+ function pilgrims(x,z){
+ let n=s.players.length
+ const world=(u,v)=>[x+u*C+v*S,z-u*S+v*C]
+ const [a,b]=project([x,.32,z])
+ glow(a,b,116,.52)
+ g.beginPath();g.ellipse(a,b,scale*n*.4,scale*.42,0,0,tau);g.fillStyle='#311f3a';g.fill();g.strokeStyle='#ffd06e';g.lineWidth=5;g.stroke()
+ s.players.forEach((p,i)=>{
+ let u=(i-(n-1)/2)*.77,[X,Z]=world(u,0),t=robes[i],skin=['#e99b65','#ffbf86','#b56942','#ed995e'][i]
+ const [cx,cy]=project([X,.36,Z])
+ if(i===s.turn){glow(cx,cy-50,54,.85);polygon([[cx-21,cy-122],[cx+21,cy-122],[cx,cy-92]],'#352040');polygon([[cx-15,cy-119],[cx+15,cy-119],[cx,cy-98]],'#ffda68')}
+ cyl(X,.31,Z,.36,.12,t,14)
+ solid(X,.43,Z,.33,.33,.73,t,[[0,1],[.82,.72],[1,.4]],12)
+ cyl(X,.47,Z,.333,.058,'#ffe090',12)
+ for(let k of [-1,1]){
+ let [l,d]=world(u+k*.24,.14)
+ oval(l,.93,d,.12,.23,.115,shadeHex(t,.8))
+ oval(l,.78,d,.091,.1,.09,skin)
+ }
+ let [l,d]=world(u,-.06)
+ oval(l,1.34,d,.355,.39,.34,t,12)
+ ;[l,d]=world(u,.19)
+ oval(l,1.37,d,.276,.277,.254,skin,12)
+ for(let k of [-1,1]){
+ ;[l,d]=world(u+.103*k,.39)
+ oval(l,1.5,d,.033,.052,.039,'#2d2029',7)
+ }
+ cyl(X,1.58,Z,.333,.093,'#ffd477',14)
+ oval(X,1.68,Z,.299,.13,.292,t,12)
+ })
+ }
+ function shadeHex(hex,k){return '#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('')}
+ const track=Array.from({length:21},(_,i)=>{
+ let r=i===20?0:5.33-.182*i,a=2.20-.326*i-.0067*i*i
+ return [r*cos(a),r*sin(a)]
+ })
+ function paint(){
+ C=cos(orbit);S=sin(orbit);g.clearRect(0,0,1000,890)
+ cyl(0,-.85,0,6.69,.24,'#a6653b',64)
+ cyl(0,-.61,0,6.75,.47,'#293e6c',64)
+ cyl(0,-.14,0,6.79,.145,'#ffbe5c',64)
+ cyl(0,0,0,6.62,.018,'#364775',64)
+ for(let j=0;j<75;j++){
+ let a=j*.08378;disk(cos(a)*6.53,.025,sin(a)*6.53,.038,'#ffe196')
+ }
+ for(let i=1;i<21;i++){
+ let [x,z]=track[i],[X,Z]=track[i-1]
+ beam([x,.03,z],[X,.03,Z],.21,'#202e50')
+ beam([x,.04,z],[X,.04,Z],.11,i<=stage?'#ffe098':'#a99476')
+ }
+ let objects=[]
+ function place(x,z,fn){objects.push({depth:x*S+z*C,draw:fn})}
+ track.slice(0,20).forEach(([x,z],i)=>place(x,z,()=>{
+ let lit=i<=stage,v=verses[i],r=i>16?.49:.61
+ disk(x,.04,z,r+.07,'#10193299')
+ cyl(x,.04,z,r,.17,lit?'#a06033':'#192648',16)
+ cyl(x,.21,z,r,.065,v||lit?'#ffd17a':'#8098c6',16)
+ cyl(x,.275,z,r-.062,.028,lit?'#ecae52':v?'#75445a':'#2f5382',16)
+ let [a,b]=project([x,.31,z])
+ g.fillStyle=lit?'#452e20':'#fff9da';g.font='bold 37px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(i||'✦',a,b)
+ if(v){g.font='23px serif';g.fillStyle='#ffe08a';g.fillText('✦',a,b-24)}
+ }))
+ for(let j=0;j<7;j++){
+ let x=(j-3)*1.03,z=-Math.sqrt(31-x*x)
+ place(x,z,()=>house(x,z,1.15+.95*Math.abs(sin(4*j)),j%2))
+ }
+ for(let [x,z,h] of [[-4.7,-3.3,2.05],[4.63,-3.53,2.3],[5.92,-.6,1.63],[-5.91,1.32,1.75],[4.7,3.65,1.88]])place(x,z,()=>palm(x,z,h))
+ for(let [x,z] of [[-5.55,-1.7],[-5.92,-.88],[2.49,5.32],[3.33,4.96]])place(x,z,()=>lamb(x,z))
+ for(let j=0;j<31;j++){
+ let a=j*2.399,x=cos(a)*6.16,z=sin(a)*6.16
+ place(x,z,()=>oval(x,.1,z,.13,.11,.105,j%2?'#6587a5':'#c99c75',5))
+ }
+ place(0,0,shrine)
+ objects.sort((a,b)=>a.depth-b.depth).forEach(o=>o.draw())
+ if(stage===20)pilgrims(1.76*S,1.76*C);else pilgrims(...track[stage])
+ }
+ let start=null,angle,frame=0
+ function redraw(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint()})}
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);start=e.clientX;angle=orbit}
+ canvas.onpointermove=e=>{if(start!==null){orbit=angle+(e.clientX-start)*.012;redraw()}}
+ canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>start=null
+ $('center').onclick=()=>{orbit=0;redraw()}
+ $('left').onclick=()=>{orbit-=pi/6;redraw()}
+ $('right').onclick=()=>{orbit+=pi/6;redraw()}
+ paint()
+}
+
+
 function scripture(s){
  let n=s.scene?(verses[s.scene]?s.scene:null):Object.keys(verses).find(k=>k>s.from&&k<=s.pos)
- return n?`<div class="stack"><div class="quote">«${verses[n][1]}»</div><small>${verses[n][0]} · RVR 1909</small></div>`:''
+ return n?`<div class="stack"><div class="quote">«${verses[n][1]}»</div><small><a href="https://www.bible.com/es/bible/127/${verses[n][2]}.NTV" target="_blank" rel="noopener">${verses[n][0]} · NTV ↗</a></small></div>`:''
 }
 function render(){
  let lyrics=$('lyrics')?.value||''
@@ -390,11 +589,11 @@ function render(){
  if(s.phase==='end'){
  let done=s.players.every(p=>s.promises[p.id])
  let light=p=>`<div class="light"><b>${s.promises[p.id]?'✦':'·'} ${esc(p.name)}</b>${esc(s.promises[p.id]||'Escribiendo…')}</div>`
- view.innerHTML=`<div class="stack"><div class="eyebrow">20 / 20 · Dado ${s.die} · Llegamos juntos</div>${story(20)}${scripture(s)}<h2>La Estrella · Jesús</h2>
+ view.innerHTML=`<div class="stack"><div class="eyebrow">20 / 20 · Dado ${s.die} · Llegamos juntos</div>${story(20)}${scripture(s)}<h2>La Estrella · Jesús</h2>${board(s)}
  <div><div class="lights">${s.players.slice(0,2).map(light).join('')}</div>${hero}<div class="lights">${s.players.slice(2).map(light).join('')}</div></div>
  ${s.song?`<div class="panel stack"><h2>Nuestro coro de Navidad</h2><p class="song">${esc(s.song)}</p><small>Cantémoslo una vez más antes de orar.</small></div>`:''}
  ${s.promises[me.id]?'':`<form id="commit" class="stack"><label>Mi compromiso con Jesús<input id="promise" maxlength="180" required placeholder="Me comprometo a…" value="${esc(draft)}"></label><button class="primary" ${pending?'disabled':''}>${pending?'Enviando…':'Encender mi luz'}</button></form>`}
- <div class="panel stack"><p class="quote">«Que os ha nacido hoy, en la ciudad de David, un Salvador, que es CRISTO el Señor»</p><small>Lucas 2:11 · RVR 1909</small>
+ <div class="panel stack"><p class="quote">«¡El Salvador —sí, el Mesías, el Señor— ha nacido hoy en Belén, la ciudad de David!»</p><small><a href="https://www.bible.com/es/bible/127/LUK.2.11.NTV" target="_blank" rel="noopener">Lucas 2:11 · NTV ↗</a></small>
  <h2>${done?'¡Oremos juntos!':'Compartamos nuestros compromisos'}</h2><p>${done?'Demos gracias por el nacimiento de Jesús y pidámosle que nos ayude a cumplir lo que hoy le prometimos.':'Cuando todas las luces estén encendidas, oremos juntos.'}</p></div></div>`
  if($('commit')){$('commit').onsubmit=e=>{e.preventDefault();let val=$('promise').value.trim();if(val)play('commit',val)};if(focus&&!pending)$('promise').focus()}
  return
